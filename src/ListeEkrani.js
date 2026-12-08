@@ -7,11 +7,20 @@ import {
 // Varyant c: Rehber C (seed değiştirilmemeli, hep aynı kişiler gelir)
 const API = 'https://randomuser.me/api/?results=30&nat=tr&seed=bsm447c';
 
+// Yaş aralığı süzgeci (konuya özel beklenti)
+const YAS_ARALIKLARI = [
+  { etiket: 'Tümü', min: 0, max: 200 },
+  { etiket: '18–30', min: 18, max: 30 },
+  { etiket: '31–50', min: 31, max: 50 },
+  { etiket: '51+', min: 51, max: 200 },
+];
+
 export default function ListeEkrani({ navigation }) {
   const [kisiler, setKisiler] = useState([]);
   const [yukleniyor, setYukleniyor] = useState(true);
   const [hata, setHata] = useState(false);
   const [arama, setArama] = useState('');
+  const [aralik, setAralik] = useState(YAS_ARALIKLARI[0]);
 
   // Veriyi API'den çeker
   function veriyiCek() {
@@ -29,11 +38,12 @@ export default function ListeEkrani({ navigation }) {
     veriyiCek();
   }, []);
 
-  // Arama (büyük/küçük harfe duyarsız)
+  // Arama (büyük/küçük harfe duyarsız) + yaş süzgeci
   const aranan = arama.toLocaleLowerCase('tr');
   const sonuc = kisiler.filter((k) => {
     const ad = `${k.name.first} ${k.name.last}`.toLocaleLowerCase('tr');
-    return ad.includes(aranan);
+    const yas = k.dob.age;
+    return ad.includes(aranan) && yas >= aralik.min && yas <= aralik.max;
   });
 
   if (yukleniyor) {
@@ -57,6 +67,18 @@ export default function ListeEkrani({ navigation }) {
         value={arama}
         onChangeText={setArama}
       />
+
+      <View style={styles.cipler}>
+        {YAS_ARALIKLARI.map((a) => (
+          <Pressable
+            key={a.etiket}
+            onPress={() => setAralik(a)}
+            style={[styles.cip, aralik.etiket === a.etiket && styles.cipSecili]}
+          >
+            <Text style={aralik.etiket === a.etiket && { color: 'white' }}>{a.etiket}</Text>
+          </Pressable>
+        ))}
+      </View>
 
       {/* Ek kural 3: kayıt sayısı */}
       <Text style={styles.sayi}>{sonuc.length} kayıt</Text>
@@ -86,7 +108,10 @@ const styles = StyleSheet.create({
   kap: { flex: 1, padding: 10, backgroundColor: 'white' },
   orta: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 10 },
   arama: { borderWidth: 1, borderColor: '#ccc', borderRadius: 8, padding: 8 },
-  sayi: { fontWeight: 'bold', marginVertical: 5 },
+  cipler: { flexDirection: 'row', gap: 6, marginVertical: 8 },
+  cip: { borderWidth: 1, borderColor: '#2563eb', borderRadius: 15, paddingVertical: 4, paddingHorizontal: 10 },
+  cipSecili: { backgroundColor: '#2563eb' },
+  sayi: { fontWeight: 'bold', marginBottom: 5 },
   bos: { textAlign: 'center', marginTop: 20, color: 'gray' },
   satir: { flexDirection: 'row', alignItems: 'center', paddingVertical: 8, gap: 10 },
   foto: { width: 48, height: 48, borderRadius: 24 },

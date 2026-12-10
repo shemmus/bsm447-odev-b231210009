@@ -1,8 +1,30 @@
+import { useEffect, useState } from 'react';
 import { View, Text, Image, Button, Linking, ScrollView, StyleSheet } from 'react-native';
+import { kayitlariGetir, kayitlariYaz } from './kayitlar';
 
 export default function DetayEkrani({ route }) {
   // Kişi, navigasyon parametresiyle gelir
   const { kisi } = route.params;
+  const [kayitli, setKayitli] = useState(false);
+
+  // Bu kişi daha önce kaydedilmiş mi?
+  useEffect(() => {
+    kayitlariGetir().then((liste) => {
+      setKayitli(liste.some((k) => k.login.uuid === kisi.login.uuid));
+    });
+  }, []);
+
+  // Kaydet / Kaydedilenlerden çıkar
+  async function kaydetDegistir() {
+    const liste = await kayitlariGetir();
+    if (kayitli) {
+      await kayitlariYaz(liste.filter((k) => k.login.uuid !== kisi.login.uuid));
+    } else {
+      await kayitlariYaz([...liste, kisi]);
+    }
+    setKayitli(!kayitli);
+  }
+
   const adres = kisi.location;
 
   return (
@@ -21,6 +43,11 @@ export default function DetayEkrani({ route }) {
       <View style={styles.dugmeler}>
         <Button title="Ara" onPress={() => Linking.openURL(`tel:${kisi.cell}`)} />
         <Button title="E-posta gönder" onPress={() => Linking.openURL(`mailto:${kisi.email}`)} />
+        <Button
+          title={kayitli ? 'Kaydedilenlerden çıkar' : 'Kaydet'}
+          color={kayitli ? 'crimson' : undefined}
+          onPress={kaydetDegistir}
+        />
       </View>
     </ScrollView>
   );

@@ -2,6 +2,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { StatusBar } from 'expo-status-bar';
+import { Ionicons } from '@expo/vector-icons';
 
 import ListeEkrani from './src/ListeEkrani';
 import DetayEkrani from './src/DetayEkrani';
@@ -14,8 +15,26 @@ const Tab = createBottomTabNavigator();
 function Sekmeler() {
   return (
     <Tab.Navigator>
-      <Tab.Screen name="Liste" component={ListeEkrani} options={{ title: 'Kişi Rehberi' }} />
-      <Tab.Screen name="Kaydedilenler" component={KaydedilenlerEkrani} />
+      <Tab.Screen
+        name="Liste"
+        component={ListeEkrani}
+        options={{
+          title: 'Kişi Rehberi',
+          // Sekme simgesi: seçiliyken dolu, değilken çerçeve
+          tabBarIcon: ({ focused, color, size }) => (
+            <Ionicons name={focused ? 'people' : 'people-outline'} size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="Kaydedilenler"
+        component={KaydedilenlerEkrani}
+        options={{
+          tabBarIcon: ({ focused, color, size }) => (
+            <Ionicons name={focused ? 'bookmark' : 'bookmark-outline'} size={size} color={color} />
+          ),
+        }}
+      />
     </Tab.Navigator>
   );
 }

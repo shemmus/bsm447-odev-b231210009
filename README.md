@@ -41,17 +41,14 @@ npx expo start
 
 ## Ekran görüntüleri
 
-<!-- TODO: 3 ekran görüntüsünü screenshots/ klasörüne koyup aşağıdaki yolları güncelle -->
 | Liste | Detay | Kaydedilenler |
 |---|---|---|
-| ![Liste](screenshots/liste.png) | ![Detay](screenshots/detay.png) | ![Kaydedilenler](screenshots/kaydedilenler.png) |
+| <img src="screenshots/liste.jpeg" width="250"> | <img src="screenshots/detay.jpeg" width="250"> | <img src="screenshots/kaydedilenler.jpeg" width="250"> |
 
 ## APK
 
-<!-- TODO: `eas build -p android --profile preview` sonrası verilen bağlantıyı buraya yaz -->
-APK bağlantısı: _eklenecek_
+APK bağlantısı: https://expo.dev/accounts/colomon090/projects/bsm447-odev-b231210009/builds/85a222e7-2a38-45d8-b164-97d4b1ae0b3a
 
 ## Ekran kaydı (en fazla 1 dakika)
 
-<!-- TODO: videoyu YouTube / Drive'a yükleyip bağlantıyı buraya yaz -->
-Video bağlantısı: _eklenecek_
+Video bağlantısı: https://drive.google.com/file/d/1Fy4nZP1FyMPfLq3_CENq0i9SGywVrKEd/view?usp=sharing
